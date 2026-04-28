@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Japan — A Family Birthday Adventure</title>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+JP:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verm:#B33A28;          /* vermilion (deck primary) */
+  --verm-2:#D04A36;
+  --ink:#1a1a1f;
+  --ink-soft:#2a2a30;
+  --parch:#F4EFE6;         /* deck parchment */
+  --parch-2:#EDE6D8;
+  --paper:#FBF8F2;
+  --gold:#A88A4C;
+  --mist:#E0D9CB;
+  --rule:#D6CDBC;
+  --text:#262522;
+  --tl:#6E665B;
+  --sage:#6B8F71;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--parch);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* ===== NAV ===== */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(244,239,230,.92);backdrop-filter:blur(14px);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:64px;border-bottom:1px solid var(--rule)}
+.nl{font-family:'Shippori Mincho',serif;color:var(--ink);font-size:1.05rem;font-weight:600;letter-spacing:.02em;display:flex;align-items:center;gap:.6rem}
+.nl .dot{width:8px;height:8px;background:var(--verm);border-radius:50%;display:inline-block}
+.nl span{font-family:'Noto Serif JP',serif;color:var(--verm);font-weight:400}
+.nls{display:flex;gap:.1rem;list-style:none}
+.nls a{color:var(--tl);text-decoration:none;font-size:.74rem;font-weight:500;letter-spacing:.08em;padding:.45rem .75rem;border-radius:4px;transition:all .2s;text-transform:uppercase}
+.nls a:hover{color:var(--verm)}
+@media(max-width:760px){.nls{display:none}}
+
+/* ===== HERO ===== */
+.hero{min-height:100vh;background:var(--parch);position:relative;display:grid;grid-template-columns:1.05fr 1fr;align-items:stretch;overflow:hidden;padding-top:64px}
+.hero-text{padding:5rem 4rem 4rem;display:flex;flex-direction:column;justify-content:center;position:relative}
+.hero-eyebrow{display:flex;align-items:center;gap:.8rem;font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:var(--verm);font-weight:500;margin-bottom:1.4rem}
+.hero-eyebrow::before{content:'';width:36px;height:1px;background:var(--verm)}
+.hk{font-family:'Noto Serif JP',serif;font-size:clamp(2.5rem,5vw,3.4rem);color:var(--verm);opacity:.85;letter-spacing:.15em;margin-bottom:.4rem;font-weight:300}
+.ht{font-family:'Shippori Mincho',serif;font-size:clamp(2.6rem,5vw,4.4rem);line-height:1.05;color:var(--ink);margin-bottom:1.2rem;letter-spacing:-.01em;font-weight:500}
+.ht em{font-style:normal;color:var(--verm)}
+.hs{color:var(--tl);font-size:1.05rem;line-height:1.7;max-width:480px;margin-bottom:2.2rem}
+.hb{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{padding:.85rem 1.6rem;border-radius:2px;font-size:.78rem;font-weight:500;text-decoration:none;transition:all .25s;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;display:inline-flex;align-items:center;gap:.5rem;letter-spacing:.08em;text-transform:uppercase}
+.br{background:var(--verm);color:#fff}
+.br:hover{background:var(--ink);transform:translateY(-1px)}
+.bg{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.bg:hover{background:var(--ink);color:#fff}
+.hero-meta{position:absolute;bottom:2rem;left:4rem;right:4rem;display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--tl);letter-spacing:.1em;text-transform:uppercase;border-top:1px solid var(--rule);padding-top:1rem}
+.hero-img{position:relative;background:#1a1a1f;overflow:hidden}
+.hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-img::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(244,239,230,.15) 0%,transparent 25%)}
+.hero-side-label{position:absolute;right:1.2rem;top:50%;transform:translateY(-50%) rotate(90deg);transform-origin:right center;color:rgba(255,255,255,.5);font-family:'JetBrains Mono',monospace;font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;z-index:2;white-space:nowrap}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-text{padding:5rem 1.5rem 3rem}
+  .hero-img{height:50vh}
+  .hero-meta{position:static;margin-top:2rem}
+}
+
+/* ===== SECTION FRAMEWORK ===== */
+section{padding:7rem 1.5rem;position:relative}
+.inn{max-width:1180px;margin:0 auto}
+.section-head{display:grid;grid-template-columns:auto 1fr;gap:3rem;margin-bottom:4rem;align-items:end;border-bottom:1px solid var(--rule);padding-bottom:2rem}
+@media(max-width:700px){.section-head{grid-template-columns:1fr;gap:1rem}}
+.sec-num{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--verm);letter-spacing:.2em}
+.sl{font-size:.7rem;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:var(--verm);margin-bottom:.8rem;display:flex;align-items:center;gap:.7rem}
+.sl::before{content:'';width:24px;height:1px;background:var(--verm)}
+.st{font-family:'Shippori Mincho',serif;font-size:clamp(2rem,3.6vw,3.2rem);color:var(--ink);line-height:1.1;letter-spacing:-.01em;font-weight:500}
+.st em{font-style:italic;color:var(--verm);font-weight:400}
+.sb{color:var(--tl);font-size:1rem;line-height:1.8;max-width:560px}
+
+.dk{background:var(--ink);color:#fff}
+.dk .st{color:#fff}
+.dk .sb{color:rgba(255,255,255,.7)}
+.dk .section-head{border-color:rgba(255,255,255,.1)}
+.dk .sl{color:var(--gold)}
+.dk .sl::before{background:var(--gold)}
+.dk .sec-num{color:var(--gold)}
+
+.cream{background:var(--paper)}
+
+/* ===== ANATOMY band (intro after hero) ===== */
+.anatomy{padding:6rem 1.5rem;background:var(--parch-2);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.anatomy-grid{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:1.5rem;align-items:stretch;max-width:1180px;margin:0 auto}
+.anat-img{aspect-ratio:3/4;overflow:hidden;background:#222}
+.anat-img img{width:100%;height:100%;object-fit:cover;display:block}
+.anat-mid{background:var(--paper);padding:2.5rem;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--rule)}
+.anat-mid h3{font-family:'Shippori Mincho',serif;font-size:1.8rem;line-height:1.15;color:var(--ink);margin-bottom:1rem}
+.anat-mid p{color:var(--tl);font-size:.95rem;line-height:1.75;margin-bottom:.85rem}
+.anat-mid p strong{color:var(--ink)}
+.anat-rule{width:36px;height:2px;background:var(--verm);margin-bottom:1.2rem}
+.anat-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--rule)}
+.anat-stat .num{font-family:'Shippori Mincho',serif;font-size:1.8rem;color:var(--verm);line-height:1}
+.anat-stat .lbl{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--tl);letter-spacing:.12em;text-transform:uppercase;margin-top:.3rem}
+@media(max-width:900px){.anatomy-grid{grid-template-columns:1fr}.anat-img{aspect-ratio:16/10}}
+
+/* ===== TABS ===== */
+.tabs{display:flex;gap:0;flex-wrap:wrap;margin:0 0 2.5rem;border-bottom:1px solid var(--rule)}
+.tb{padding:.9rem 1.4rem;background:transparent;color:var(--tl);font-size:.78rem;font-weight:500;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;border:none;border-bottom:2px solid transparent;letter-spacing:.06em;text-transform:uppercase;margin-bottom:-1px}
+.tb.on{color:var(--verm);border-bottom-color:var(--verm)}
+.tb:hover{color:var(--ink)}
+.tp{display:none}
+.tp.on{display:block}
+
+/* ===== CARD GRID (To Do) ===== */
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.5rem}
+.card{background:var(--paper);border:1px solid var(--rule);overflow:hidden;transition:all .3s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.08);border-color:var(--verm)}
+.card-img{aspect-ratio:4/3;background:linear-gradient(135deg,#2a2a30,#1a1a1f);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.card-img .placeholder{position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0,rgba(255,255,255,.04) 8px,transparent 8px,transparent 16px);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.55);font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:1rem}
+.card-img .glyph{font-family:'Noto Serif JP',serif;font-size:3.5rem;color:rgba(255,255,255,.95);position:absolute;bottom:.4rem;right:1rem;line-height:1;text-shadow:0 2px 14px rgba(0,0,0,.7);z-index:2;mix-blend-mode:screen;opacity:.85}
+.card-img > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.92)}
+.card-img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%);z-index:1;pointer-events:none}
+.card-img.t-tokyo{background:linear-gradient(135deg,#3a1a1a,#1a1a1f)}
+.card-img.t-kyoto{background:linear-gradient(135deg,#4a2818,#2a1a1f)}
+.card-img.t-nature{background:linear-gradient(135deg,#1a3328,#1a2a1f)}
+.card-img.t-xp{background:linear-gradient(135deg,#3a2a1a,#1a1a2a)}
+.cb{padding:1.5rem;flex:1;display:flex;flex-direction:column}
+.ctag{display:inline-block;font-family:'JetBrains Mono',monospace;color:var(--verm);font-size:.65rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;margin-bottom:.7rem}
+.ctit{font-family:'Shippori Mincho',serif;font-size:1.3rem;color:var(--ink);margin-bottom:.5rem;line-height:1.2}
+.ctxt{color:var(--tl);font-size:.92rem;line-height:1.7;flex:1}
+
+/* ===== TIMELINE ===== */
+.tl-w{position:relative;padding-left:2.5rem;margin-top:1rem}
+.tl-w::before{content:'';position:absolute;left:.4rem;top:.5rem;bottom:0;width:1px;background:var(--rule)}
+.tli{position:relative;margin-bottom:3rem;padding-left:1.5rem}
+.tld{position:absolute;left:-2.55rem;top:.5rem;width:13px;height:13px;background:var(--paper);border:2px solid var(--verm);border-radius:50%}
+.tldt{font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--verm);margin-bottom:.5rem}
+.tlt{font-family:'Shippori Mincho',serif;font-size:1.5rem;color:var(--ink);margin-bottom:.6rem;line-height:1.2}
+.tltx{font-size:.95rem;color:var(--tl);line-height:1.8;max-width:680px}
+
+/* ===== ETIQUETTE ===== */
+.eg{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0;border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.ec{background:var(--paper);border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);transition:all .25s;display:flex;flex-direction:column;min-width:0}
+.ec:hover{background:var(--parch)}
+.ec-img{position:relative;width:100%;aspect-ratio:16/7;overflow:hidden;border-bottom:1px solid var(--rule);background:#1a1a1f}
+.ec-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(.95)}
+.ec-img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.35) 100%)}
+.ec-body{padding:1.6rem 1.8rem 1.8rem}
+.ec.do{}
+.ec.dont{}
+.eb{display:inline-flex;align-items:center;gap:.45rem;font-family:'JetBrains Mono',monospace;font-size:.65rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;margin-bottom:.85rem}
+.eb::before{content:'';width:8px;height:8px;border-radius:50%;display:inline-block}
+.do .eb{color:var(--sage)}
+.do .eb::before{background:var(--sage)}
+.dont .eb{color:var(--verm)}
+.dont .eb::before{background:var(--verm)}
+.et{font-family:'Shippori Mincho',serif;font-size:1.2rem;color:var(--ink);margin-bottom:.5rem;line-height:1.25}
+.etx{font-size:.9rem;color:var(--tl);line-height:1.7}
+
+/* ===== US-JAPAN GRID ===== */
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:0;border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.rc{background:var(--paper);border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);transition:all .25s;display:flex;flex-direction:column;min-width:0}
+.rc:hover{background:var(--parch)}
+.rc-img{position:relative;width:100%;aspect-ratio:16/8;overflow:hidden;border-bottom:1px solid var(--rule);background:#1a1a1f}
+.rc-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(.95)}
+.rc-img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.4) 100%)}
+.rc-img .rc-yr{position:absolute;left:1rem;bottom:.85rem;font-family:'JetBrains Mono',monospace;font-size:.65rem;color:rgba(255,255,255,.92);letter-spacing:.18em;z-index:2;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.rc-body{padding:1.8rem 2rem 2rem}
+.ri{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--verm);letter-spacing:.18em;margin-bottom:.85rem;display:flex;align-items:center;gap:.6rem}
+.ri::before{content:'';width:18px;height:1px;background:var(--verm)}
+.rct{font-family:'Shippori Mincho',serif;font-size:1.25rem;color:var(--ink);margin-bottom:.6rem;line-height:1.2}
+.rtx{font-size:.92rem;color:var(--tl);line-height:1.75}
+
+/* ===== DINING SECTION (the editorial centerpiece) ===== */
+.dining-intro{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:end;margin-bottom:5rem}
+@media(max-width:800px){.dining-intro{grid-template-columns:1fr}}
+.dining-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;border-top:1px solid rgba(255,255,255,.15);padding-top:1.5rem}
+.ds-num{font-family:'Shippori Mincho',serif;font-size:2.2rem;color:var(--gold);line-height:1}
+.ds-lbl{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:rgba(255,255,255,.55);letter-spacing:.15em;text-transform:uppercase;margin-top:.4rem}
+
+.spectrum{display:flex;flex-direction:column;gap:6rem}
+
+.venue{display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:stretch;position:relative}
+.venue.flip{direction:rtl}
+.venue.flip > *{direction:ltr}
+@media(max-width:900px){.venue,.venue.flip{grid-template-columns:1fr;direction:ltr}}
+
+.v-photo{position:relative;aspect-ratio:4/3;overflow:hidden;background:#0a0a0a;min-width:0;width:100%}
+.v-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease}
+.venue:hover .v-photo img{transform:scale(1.03)}
+.v-photo::after{content:attr(data-caption);position:absolute;bottom:1rem;left:1rem;right:1rem;font-family:'JetBrains Mono',monospace;font-size:.62rem;color:rgba(255,255,255,.65);letter-spacing:.15em;text-transform:uppercase}
+
+.v-body{padding:3rem 3rem 2.5rem;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;justify-content:center;min-width:0}
+.venue.flip .v-body{border-left:1px solid rgba(255,255,255,.08)}
+.v-num{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--gold);letter-spacing:.2em;margin-bottom:1rem;display:flex;align-items:center;gap:.6rem}
+.v-num::before{content:'';width:24px;height:1px;background:var(--gold)}
+.v-name{font-family:'Shippori Mincho',serif;font-size:clamp(1.8rem,2.6vw,2.4rem);color:#fff;line-height:1.1;margin-bottom:.4rem;font-weight:500}
+.v-cat{font-family:'Shippori Mincho',serif;font-style:italic;font-size:1.1rem;color:var(--gold);margin-bottom:1.5rem}
+.v-meta{display:grid;grid-template-columns:repeat(3,auto);gap:1.5rem;padding:1rem 0;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:1.5rem}
+.v-meta .m-lbl{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:rgba(255,255,255,.45);letter-spacing:.15em;text-transform:uppercase;margin-bottom:.3rem}
+.v-meta .m-val{font-size:.88rem;color:#fff;font-weight:500}
+.v-text{color:rgba(255,255,255,.7);font-size:.96rem;line-height:1.8;margin-bottom:1.5rem}
+.v-insider{background:rgba(176,58,40,.12);border-left:2px solid var(--verm);padding:1.1rem 1.2rem;font-size:.88rem;color:rgba(255,255,255,.75);line-height:1.65}
+.v-insider strong{display:flex;align-items:center;gap:.5rem;color:var(--verm);font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:.5rem;font-weight:500}
+.v-birthday{position:absolute;top:1rem;right:1rem;background:var(--verm);color:#fff;font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;padding:.4rem .7rem;z-index:3;font-weight:500}
+
+@media(max-width:900px){
+  .v-body{padding:2rem 1.5rem}
+  .v-meta{grid-template-columns:1fr 1fr;gap:1rem}
+}
+
+/* ===== PHRASES ===== */
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0;border-top:1px solid rgba(255,255,255,.1);border-left:1px solid rgba(255,255,255,.1);margin-top:1rem}
+.pc{background:transparent;padding:1.6rem;border-bottom:1px solid rgba(255,255,255,.1);border-right:1px solid rgba(255,255,255,.1);cursor:pointer;transition:all .25s;position:relative}
+.pc:hover{background:rgba(176,58,40,.12)}
+.pc:hover .pj{color:var(--verm-2)}
+.pj{font-family:'Noto Serif JP',serif;font-size:1.7rem;color:#fff;margin-bottom:.4rem;line-height:1.2;font-weight:300;transition:color .2s}
+.pr{font-family:'Shippori Mincho',serif;font-style:italic;font-size:.95rem;color:var(--gold);margin-bottom:.4rem}
+.pe{font-size:.92rem;color:rgba(255,255,255,.85);margin-bottom:.4rem}
+.pctx{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:rgba(255,255,255,.4);letter-spacing:.1em;text-transform:uppercase;margin-top:.5rem}
+.pc-icon{position:absolute;top:1rem;right:1rem;color:rgba(255,255,255,.25);font-size:.85rem}
+
+/* ===== CURRENCY ===== */
+.cw{background:var(--paper);border:1px solid var(--rule);padding:3rem;max-width:680px;margin:0 auto}
+.cr{display:grid;grid-template-columns:1fr auto 1fr;gap:1.5rem;align-items:end;margin-bottom:1.5rem}
+.cf label{display:block;font-family:'JetBrains Mono',monospace;font-size:.65rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--tl);margin-bottom:.5rem}
+.cf input{width:100%;padding:1rem;border:1px solid var(--rule);background:var(--parch);font-size:1.6rem;font-weight:300;color:var(--ink);font-family:'Shippori Mincho',serif;transition:border-color .2s}
+.cf input:focus{outline:none;border-color:var(--verm)}
+.cm{font-family:'Shippori Mincho',serif;font-size:1.4rem;color:var(--verm);padding-bottom:1rem}
+.crate{text-align:center;padding:.85rem;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--tl);letter-spacing:.1em;margin-bottom:1.5rem}
+.crate strong{color:var(--ink)}
+.qlbl{font-family:'JetBrains Mono',monospace;font-size:.65rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--tl);margin-bottom:.85rem}
+.exs{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.exb{background:var(--parch);padding:.85rem .6rem;text-align:left;cursor:pointer;transition:all .2s;border:1px solid transparent;font-family:'DM Sans',sans-serif}
+.exb:hover{border-color:var(--verm);background:var(--paper)}
+.exl{font-size:.7rem;color:var(--tl);margin-bottom:.4rem;line-height:1.3}
+.exy{font-family:'Shippori Mincho',serif;font-size:1.05rem;color:var(--ink);font-weight:500}
+.exu{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--verm);margin-top:.15rem}
+@media(max-width:550px){.cw{padding:1.8rem}.cr{grid-template-columns:1fr}.cm{display:none}.exs{grid-template-columns:1fr 1fr}}
+
+/* ===== SHOKUNIN closing band ===== */
+.shokunin{padding:7rem 1.5rem;background:var(--parch);text-align:center}
+.shokunin-imgs{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:880px;margin:0 auto 3rem}
+.shokunin-imgs > div{aspect-ratio:1;overflow:hidden;background:#222}
+.shokunin-imgs img{width:100%;height:100%;object-fit:cover;display:block}
+.shokunin h2{font-family:'Shippori Mincho',serif;font-size:clamp(2rem,3.5vw,3rem);color:var(--ink);line-height:1.2;margin-bottom:1.2rem;font-weight:500}
+.shokunin p{color:var(--tl);font-size:1.02rem;line-height:1.8;max-width:640px;margin:0 auto 2rem}
+.shokunin .underline{display:inline-block;font-family:'Shippori Mincho',serif;font-style:italic;color:var(--ink);font-size:1.4rem;border-bottom:2px solid var(--verm);padding-bottom:.3rem}
+
+/* ===== FOOTER ===== */
+footer{background:var(--ink);color:rgba(255,255,255,.45);padding:3rem 1.5rem 2rem;font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.1em}
+.foot-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;gap:2rem;align-items:center;padding-bottom:2rem;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:1.5rem}
+.foot-grid > *:nth-child(2){text-align:center}
+.foot-grid > *:nth-child(3){text-align:right}
+.foot-jp{font-family:'Noto Serif JP',serif;color:var(--gold);font-size:1rem;letter-spacing:.2em}
+footer span{color:var(--verm)}
+.foot-bot{text-align:center;font-size:.65rem;color:rgba(255,255,255,.3);letter-spacing:.15em}
+@media(max-width:700px){.foot-grid{grid-template-columns:1fr;text-align:center}.foot-grid>*{text-align:center !important}}
+
+/* ===== ANIMATIONS ===== */
+.fi{opacity:0;transform:translateY(25px);transition:opacity .8s ease,transform .8s ease}
+.fi.v{opacity:1;transform:translateY(0)}
+
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nl"><span class="dot"></span>日本 <span>Japan</span></div>
+  <ul class="nls">
+    <li><a href="#todo">Itinerary</a></li>
+    <li><a href="#history">History</a></li>
+    <li><a href="#culture">Culture</a></li>
+    <li><a href="#usjp">US&amp;Japan</a></li>
+    <li><a href="#dining">Dining</a></li>
+    <li><a href="#phrases">Phrases</a></li>
+    <li><a href="#currency">Yen</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow">A Family Birthday Adventure · Vol. 1</div>
+    <span class="hk">日本</span>
+    <h1 class="ht">A Family Journey<br>to <em>Japan</em>.</h1>
+    <p class="hs">Celebrating a 16th birthday across Tokyo, Kyoto and the bullet-train country in between — a curated guide to the temples, the markets, the wagyu, and the words you'll need along the way.</p>
+    <div class="hb">
+      <a href="#todo" class="btn br">Begin the Journey →</a>
+      <a href="#dining" class="btn bg">The Dining Spectrum</a>
+    </div>
+    <div class="hero-meta">
+      <span>Issue 01 · 東京 → 京都</span>
+      <span>by Grandpa Sam</span>
+    </div>
+  </div>
+  <div class="hero-img">
+    <span class="hero-side-label">The Spirit of Shokunin</span>
+    <img src="images/hero-sushi.jpg?v=2" alt="Sushi master at work">
+  </div>
+</div>
+
+<!-- ANATOMY -->
+<section class="anatomy" style="padding-top:6rem;padding-bottom:6rem">
+  <div class="anatomy-grid">
+    <div class="anat-img fi"><img src="images/tokyo-street.jpg" alt="Tokyo back street with lanterns"></div>
+    <div class="anat-mid fi">
+      <div class="anat-rule"></div>
+      <h3>The Anatomy of a Trip Built Around Three Things</h3>
+      <p><strong>Place.</strong> The temples of Kyoto. The neon of Shibuya. The bamboo of Arashiyama. The stillness of an onsen in the mountains.</p>
+      <p><strong>People.</strong> A grandfather, a granddaughter, a 16th birthday. The kind of trip people tell stories about for the next forty years.</p>
+      <p><strong>Plate.</strong> From a silent omakase counter to a 6 AM market bowl — the full spectrum of how Tokyo eats.</p>
+      <div class="anat-stats">
+        <div class="anat-stat"><div class="num">227</div><div class="lbl">Tokyo Michelin Stars</div></div>
+        <div class="anat-stat"><div class="num">5</div><div class="lbl">Dining Categories</div></div>
+      </div>
+    </div>
+    <div class="anat-img fi"><img src="images/tokyo-wagyu.jpg" alt="Wagyu beef being sliced"></div>
+  </div>
+</section>
+
+<!-- THINGS TO DO -->
+<section id="todo" class="cream">
+  <div class="inn">
+    <div class="section-head">
+      <div>
+        <div class="sec-num fi">§ 01 / Itinerary</div>
+        <h2 class="st fi">What we're <em>doing</em><br>in Japan.</h2>
+      </div>
+      <p class="sb fi">Japan is like no other place on earth — ancient temples sit beside neon skyscrapers, bullet trains zip at 200 mph, and you can eat the best meal of your life from a tiny eight-seat counter with no sign on the door. Here's the family plan, organised by region and intent.</p>
+    </div>
+    <div class="tabs">
+      <button class="tb on" onclick="showTab('tokyo',this)">Tokyo</button>
+      <button class="tb" onclick="showTab('kyoto',this)">Kyoto</button>
+      <button class="tb" onclick="showTab('nature',this)">Nature</button>
+      <button class="tb" onclick="showTab('xp',this)">Experiences</button>
+    </div>
+
+    <div id="t-tokyo" class="tp on"><div class="cg">
+      <div class="card fi"><div class="card-img t-tokyo"><img src="images/curated/tokyo-tower.jpg" alt="Tokyo Tower at twilight"><span class="glyph">塔</span></div><div class="cb"><span class="ctag">→ Landmark</span><h3 class="ctit">Tokyo Skytree</h3><p class="ctxt">World's tallest tower at 634 metres. On clear days you can see Mt. Fuji. At night it glows like a neon dream over the entire city.</p></div></div>
+      <div class="card fi"><div class="card-img t-tokyo"><img src="images/curated/lantern-alley.jpg" alt="Akihabara backstreet with lanterns"><span class="glyph">電</span></div><div class="cb"><span class="ctag">→ Shopping</span><h3 class="ctit">Akihabara</h3><p class="ctxt">The legendary "Electric Town" — anime, manga, video games, gadgets, robot cafés. The birthday girl will be in absolute heaven.</p></div></div>
+      <div class="card fi"><div class="card-img t-tokyo"><img src="images/curated/sakura.jpg" alt="Cherry blossoms in spring"><span class="glyph">園</span></div><div class="cb"><span class="ctag">→ Nature + City</span><h3 class="ctit">Shinjuku Gyoen Park</h3><p class="ctxt">Six hundred acres of garden inside Tokyo. Serene Japanese landscape with skyscrapers framing the horizon — a surreal, beautiful contrast.</p></div></div>
+      <div class="card fi"><div class="card-img t-tokyo"><img src="images/curated/sushi-platter.jpg" alt="Tsukiji sushi platter"><span class="glyph">魚</span></div><div class="cb"><span class="ctag">→ Market</span><h3 class="ctit">Tsukiji Outer Market</h3><p class="ctxt">The world's greatest seafood hub. Walk the stalls at dawn and eat the freshest sushi on the planet before the city wakes up.</p></div></div>
+      <div class="card fi"><div class="card-img t-tokyo"><img src="images/curated/sensoji-temple.jpg" alt="Nakamise shopping street — the famous approach to Senso-ji temple in Asakusa"><span class="glyph">寺</span></div><div class="cb"><span class="ctag">→ Culture</span><h3 class="ctit">Asakusa &amp; Senso-ji</h3><p class="ctxt">Tokyo's oldest temple, founded 628 AD. Walk the Nakamise shopping street, get your fortune told, ring the bell for good luck.</p></div></div>
+      <div class="card fi"><div class="card-img t-tokyo"><img src="images/curated/shibuya-neon.jpg" alt="Shibuya Crossing at night"><span class="glyph">渋</span></div><div class="cb"><span class="ctag">→ Must See</span><h3 class="ctit">Shibuya Crossing</h3><p class="ctxt">The world's busiest pedestrian crossing — three thousand people cross simultaneously. Stand in the middle and feel Tokyo's organised, glorious chaos.</p></div></div>
+    </div></div>
+
+    <div id="t-kyoto" class="tp"><div class="cg">
+      <div class="card fi"><div class="card-img t-kyoto"><img src="images/curated/kyoto-pagoda-street.jpg" alt="Kyoto street with pagoda"><span class="glyph">鳥</span></div><div class="cb"><span class="ctag">→ Sacred Site</span><h3 class="ctit">Fushimi Inari Shrine</h3><p class="ctxt">Ten thousand vermilion torii gates winding up a mountain. One of the most photographed places in Asia — and rightfully so. Go early.</p></div></div>
+      <div class="card fi"><div class="card-img t-kyoto"><img src="images/curated/old-shopfront.jpg" alt="Kinkakuji Golden Pavilion — one of Kyoto's most celebrated historic landmarks"><span class="glyph">城</span></div><div class="cb"><span class="ctag">→ History</span><h3 class="ctit">Nijo Castle</h3><p class="ctxt">Built in 1603 for the Shogun. "Nightingale floors" creak deliberately to alert guards of intruders — Japan's original alarm system.</p></div></div>
+      <div class="card fi"><div class="card-img t-kyoto"><img src="images/curated/bamboo-grove.jpg" alt="Arashiyama bamboo grove — fifty-foot bamboo clattering in the wind"><span class="glyph">竹</span></div><div class="cb"><span class="ctag">→ Nature</span><h3 class="ctit">Arashiyama Bamboo Grove</h3><p class="ctxt">Walk through fifty-foot bamboo that sways and clatters in the wind. It sounds like the earth itself is breathing. Magical at dawn.</p></div></div>
+      <div class="card fi"><div class="card-img t-kyoto"><img src="images/curated/matcha.jpg" alt="Matcha latte with leaf art"><span class="glyph">茶</span></div><div class="cb"><span class="ctag">→ Experience</span><h3 class="ctit">Tea Ceremony</h3><p class="ctxt">Every movement intentional. Philosophy in action: presence, simplicity, respect. A life lesson the granddaughter won't soon forget.</p></div></div>
+    </div></div>
+
+    <div id="t-nature" class="tp"><div class="cg">
+      <div class="card fi"><div class="card-img t-nature"><img src="images/curated/fuji-lake.jpg" alt="Mt. Fuji from Lake Kawaguchiko"><span class="glyph">富</span></div><div class="cb"><span class="ctag">→ Iconic</span><h3 class="ctit">Mt. Fuji View</h3><p class="ctxt">Japan's most sacred mountain at 12,389 feet. Even seeing it from a bullet train window stops the conversation mid-sentence.</p></div></div>
+      <div class="card fi"><div class="card-img t-nature"><img src="images/curated/sakura.jpg" alt="Cherry blossoms — Japan's seasons are inseparable from its onsen culture"><span class="glyph">湯</span></div><div class="cb"><span class="ctag">→ Relaxation</span><h3 class="ctit">Onsen Hot Springs</h3><p class="ctxt">Geothermally-heated natural mineral baths. Japan has 3,000+ hot spring resorts. The perfect end to a day of intense sightseeing.</p></div></div>
+      <div class="card fi"><div class="card-img t-nature"><img src="images/curated/nara-deer.jpg" alt="Sika deer roaming freely through Nara Park"><span class="glyph">鹿</span></div><div class="cb"><span class="ctag">→ Wildlife</span><h3 class="ctit">Nara Deer Park</h3><p class="ctxt">Over 1,200 wild deer roam freely through the city. They bow to you for deer biscuits. The deer bow. Japan is genuinely something else.</p></div></div>
+    </div></div>
+
+    <div id="t-xp" class="tp"><div class="cg">
+      <div class="card fi"><div class="card-img t-xp"><img src="images/shokunin-cook.jpg" alt="Japanese master craftsman at work — the focused discipline behind every tradition" style="filter:saturate(.8) brightness(.85)"><span class="glyph">侍</span></div><div class="cb"><span class="ctag">→ Cultural</span><h3 class="ctit">Samurai &amp; Ninja Museum</h3><p class="ctxt">Handle real swords, try on samurai armour, take a ninja training class. Not even slightly boring for a 16-year-old with any spirit.</p></div></div>
+      <div class="card fi"><div class="card-img t-xp"><img src="images/curated/shinkansen-train.jpg" alt="N700 Series Shinkansen bullet train — 200 mph and arrives within 30 seconds of schedule"><span class="glyph">速</span></div><div class="cb"><span class="ctag">→ Transport</span><h3 class="ctit">Shinkansen Bullet Train</h3><p class="ctxt">Travel at 200 mph while Mt. Fuji flashes past the window. Always precisely on time — usually within thirty seconds of the schedule.</p></div></div>
+      <div class="card fi"><div class="card-img t-xp"><img src="images/curated/wagyu.jpg" alt="Wagyu beef"><span class="glyph">祝</span></div><div class="cb"><span class="ctag">→ Birthday Special</span><h3 class="ctit">Rokkasen Birthday Dinner</h3><p class="ctxt">All-you-can-eat Wagyu beef + premium seafood in Shinjuku for 120 minutes. This is the birthday dinner of an absolute lifetime.</p></div></div>
+      <div class="card fi"><div class="card-img t-xp"><img src="images/tokyo-street.jpg" alt="Tokyo neon street at night — the energy of Harajuku and Takeshita Street"><span class="glyph">原</span></div><div class="cb"><span class="ctag">→ Shopping</span><h3 class="ctit">Harajuku &amp; Takeshita St.</h3><p class="ctxt">The epicentre of Tokyo street fashion and youth culture. Styles you won't find anywhere else on Earth. Bring an empty suitcase.</p></div></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section id="history">
+  <div class="inn">
+    <div class="section-head">
+      <div>
+        <div class="sec-num fi">§ 02 / Context</div>
+        <h2 class="st fi">A brief <em>history</em><br>of Japan.</h2>
+      </div>
+      <p class="sb fi">Understanding where Japan came from makes every temple, every custom, and every meal make so much more sense. From ancient gods to modern miracle — the story in five movements.</p>
+    </div>
+    <div class="tl-w">
+      <div class="tli fi"><div class="tld"></div><div class="tldt">660 BC – 300 AD · Movement One</div><div class="tlt">The Ancient Beginnings</div><div class="tltx">Japanese mythology holds that the Emperor descended from the sun goddess Amaterasu. Early Japan was a tribal society that gradually unified under imperial rule, heavily influenced by China and Korea — adopting Buddhism, Chinese writing, and Confucian philosophy. These threads still run through everything you'll see on the trip.</div></div>
+      <div class="tli fi"><div class="tld"></div><div class="tldt">794 – 1185 · Movement Two</div><div class="tlt">The Heian Period — Japan's Golden Age</div><div class="tltx">The imperial court at Kyoto (Heian-kyo) flourished in arts, poetry, and literature. Lady Murasaki Shikibu wrote The Tale of Genji — arguably the world's first novel. This era defined Japanese aesthetics: the love of impermanence, seasons, and emotional subtlety that lives in Japanese art to this day.</div></div>
+      <div class="tli fi"><div class="tld"></div><div class="tldt">1185 – 1868 · Movement Three</div><div class="tlt">The Age of Samurai &amp; Shoguns</div><div class="tltx">Military warlords (shoguns) gradually took power from the emperor. This era gave Japan its samurai warrior class, the bushido code of honour, and legendary figures like Oda Nobunaga and Tokugawa Ieyasu. The Edo period (1603–1868) brought 250 years of self-imposed global isolation — remarkably peaceful, and creatively extraordinary.</div></div>
+      <div class="tli fi"><div class="tld"></div><div class="tldt">1853 – 1945 · Movement Four</div><div class="tlt">The Modern Collision — Opening to the World</div><div class="tltx">American Commodore Matthew Perry arrived with "Black Ships" in 1853 and forced Japan to open its ports. Japan rapidly modernised (the Meiji Restoration), became a military power, fought in both World Wars, and experienced devastating defeat in 1945 after atomic bombs fell on Hiroshima and Nagasaki — events that forever shaped Japanese culture's deep commitment to peace.</div></div>
+      <div class="tli fi"><div class="tld"></div><div class="tldt">1945 – Today · Movement Five</div><div class="tlt">The Miracle Rebuilding</div><div class="tltx">From the ashes of WWII, Japan rebuilt into the world's third-largest economy in just decades — one of the most remarkable national turnarounds in history. Today's Japan blends hyper-modern technology, global cultural influence (anime, gaming, fashion), and ancient traditions practised unchanged for thousands of years. The country you'll visit is both ancient and from the future simultaneously.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CULTURE -->
+<section id="culture" class="cream">
+  <div class="inn">
+    <div class="section-head">
+      <div>
+        <div class="sec-num fi">§ 03 / Etiquette</div>
+        <h2 class="st fi">Culture &amp;<br><em>etiquette</em>.</h2>
+      </div>
+      <p class="sb fi">Japan runs on unwritten rules. Follow them and locals will smile. Break them accidentally and… they'll still smile, but internally they'll be appalled. The family cheat sheet.</p>
+    </div>
+    <div class="eg">
+      <div class="ec do fi"><div class="ec-img"><img src="images/places/fushimi-inari.jpg" alt="Kimono-clad visitors on a Kyoto temple street"></div><div class="ec-body"><span class="eb">Do</span><div class="et">Bow when greeting</div><div class="etx">A slight bow (15°) shows basic respect. The deeper the bow, the more formal. You don't need to be perfect — attempting it earns enormous goodwill.</div></div></div>
+      <div class="ec dont fi"><div class="ec-img"><img src="images/tokyo-street.jpg" alt="Tokyo backstreet — eating on the go is frowned upon"></div><div class="ec-body"><span class="eb">Don't</span><div class="et">Eat while walking</div><div class="etx">Eating on the street is considered rude in most of Japan. Stop, eat, enjoy — then walk. Exception: festival street food stalls where it's expected.</div></div></div>
+      <div class="ec do fi"><div class="ec-img"><img src="images/curated/kinkakuji.jpg" alt="Traditional Japanese shopfront with noren curtain entrance"></div><div class="ec-body"><span class="eb">Do</span><div class="et">Remove shoes indoors</div><div class="etx">At temples, traditional restaurants, and homes — always remove shoes at the entrance (genkan). Wear clean socks. Non-negotiable.</div></div></div>
+      <div class="ec dont fi"><div class="ec-img"><img src="images/places/tea.jpg" alt="Traditional Japanese tea ceremony service"></div><div class="ec-body"><span class="eb">Don't</span><div class="et">Tip anyone — ever</div><div class="etx">Tipping is actually considered rude in Japan. Exceptional service is the standard, not something that earns extra money. Your best manners are the real tip.</div></div></div>
+      <div class="ec do fi"><div class="ec-img"><img src="images/curated/sakura.jpg" alt="Cherry blossoms — Japan's most celebrated seasonal tradition"></div><div class="ec-body"><span class="eb">Do</span><div class="et">Use two hands for gifts &amp; cards</div><div class="etx">Giving or receiving anything with both hands shows respect. One hand is casual; two hands signal you honour the exchange. Works for menus and payments too.</div></div></div>
+      <div class="ec dont fi"><div class="ec-img"><img src="images/places/shinkansen.jpg" alt="Shinkansen bullet train — quiet transit"></div><div class="ec-body"><span class="eb">Don't</span><div class="et">Talk loudly on trains</div><div class="etx">Japanese public transit is famously quiet. Phones on silent, voices very low. The Shinkansen will be the quietest 200 mph ride in history.</div></div></div>
+      <div class="ec do fi"><div class="ec-img"><img src="images/curated/shibuya-neon.jpg" alt="Shibuya at night — bustling cash economy"></div><div class="ec-body"><span class="eb">Do</span><div class="et">Carry cash, always</div><div class="etx">Japan remains largely cash-based. Many small restaurants, shrines, and shops are cash only. 7-Eleven ATMs reliably accept foreign cards — stock up there.</div></div></div>
+      <div class="ec dont fi"><div class="ec-img"><img src="images/curated/sushi-platter.jpg" alt="Sushi platter with chopsticks — never upright in rice"></div><div class="ec-body"><span class="eb">Don't</span><div class="et">Stick chopsticks in rice</div><div class="etx">This mimics incense offered to the deceased at funerals. Deeply offensive. Rest your chopsticks on the holder or across your bowl — never upright.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- US-JAPAN -->
+<section id="usjp">
+  <div class="inn">
+    <div class="section-head">
+      <div>
+        <div class="sec-num fi">§ 04 / Alliance</div>
+        <h2 class="st fi">The US–Japan<br><em>relationship</em>.</h2>
+      </div>
+      <p class="sb fi">The US and Japan have one of the world's most important alliances — remarkable given they were bitter enemies just eighty years ago. Understanding this makes every museum, monument, and conversation richer.</p>
+    </div>
+    <div class="rg">
+      <div class="rc fi"><div class="rc-img"><img src="images/curated/fuji-pagoda.jpg" alt="Chureito Pagoda with Mt. Fuji — traditional Japan before Perry arrived in 1853"><span class="rc-yr">1853</span></div><div class="rc-body"><div class="ri">01 — 1853</div><div class="rct">The Black Ships</div><div class="rtx">US Commodore Matthew Perry sailed into Tokyo Bay with four heavily armed ships, forcing Japan to open trade after 250 years of isolation. This shock drove Japan's rapid modernisation and set the stage for everything that followed — including WWII.</div></div></div>
+      <div class="rc fi"><div class="rc-img"><img src="images/curated/pagoda-fuji-sunset.jpg" alt="Japanese pagoda at dusk — a civilization interrupted by war"><span class="rc-yr">1941–1945</span></div><div class="rc-body"><div class="ri">02 — 1941–45</div><div class="rct">World War II &amp; Hiroshima</div><div class="rtx">Japan attacked Pearl Harbor in 1941. Four years later, the US dropped atomic bombs on Hiroshima and Nagasaki. Japan surrendered. This remains the deepest historical wound — yet the two countries rebuilt a remarkable, enduring friendship in the decades that followed.</div></div></div>
+      <div class="rc fi"><div class="rc-img"><img src="images/curated/old-shopfront.jpg" alt="Kinkakuji Golden Pavilion — Japanese cultural heritage preserved through the occupation"><span class="rc-yr">1945–1952</span></div><div class="rc-body"><div class="ri">03 — 1945–52</div><div class="rct">The Occupation</div><div class="rtx">General MacArthur led the US occupation and helped rebuild Japan — writing their peace constitution, establishing democracy, and jumpstarting the economy. Japan's constitution, largely authored by Americans, famously renounces war as a sovereign right.</div></div></div>
+      <div class="rc fi"><div class="rc-img"><img src="images/curated/tokyo-tower.jpg" alt="Tokyo Tower — built 1958, the steel icon of Japan's postwar economic miracle"><span class="rc-yr">1960s–80s</span></div><div class="rc-body"><div class="ri">04 — 1960s–80s</div><div class="rct">The Economic Miracle</div><div class="rtx">With US support and trade, Japan rebuilt from devastation to the world's #2 economy by the 1980s. Toyota, Sony, Honda — Japanese brands became American household names. US pop culture flowed in; Japanese pop culture flowed back. An extraordinary exchange.</div></div></div>
+      <div class="rc fi"><div class="rc-img"><img src="images/curated/fuji-lake.jpg" alt="Mt Fuji reflected in lake — the peaceful Japan the alliance protects"><span class="rc-yr">Today</span></div><div class="rc-body"><div class="ri">05 — Today</div><div class="rct">Security Alliance</div><div class="rtx">The US maintains ~55,000 troops in Japan — the largest overseas US military presence anywhere on earth. Japan provides bases; the US provides defence. This alliance remains the cornerstone of Pacific stability.</div></div></div>
+      <div class="rc fi"><div class="rc-img"><img src="images/places/akihabara.jpg" alt="Akihabara — Tokyo's anime and gaming hub, the engine of Japan's global soft power"><span class="rc-yr">Today</span></div><div class="rc-body"><div class="ri">06 — Today</div><div class="rct">Cultural Exchange</div><div class="rtx">Anime is now a global phenomenon. Nintendo, PlayStation, Pokémon, Studio Ghibli — Japanese soft power has shaped global entertainment. Meanwhile millions of Japanese youth dream of visiting NYC. The cultural love is genuinely mutual.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DINING -->
+<section id="dining" class="dk">
+  <div class="inn">
+    <div class="section-head">
+      <div>
+        <div class="sec-num fi" style="color:var(--gold)">§ 05 / The Tokyo Dining Spectrum</div>
+        <h2 class="st fi">Where the family<br><em>eats</em>.</h2>
+      </div>
+      <p class="sb fi">Tokyo has more Michelin stars than Paris and New York combined. Our plan covers the full spectrum — from a silent, legendary omakase to a 6 AM market bowl buzzing with fishmongers. Every single stop is unforgettable.</p>
+    </div>
+
+    <div class="dining-stats fi" style="max-width:1180px;margin:-2rem auto 4rem">
+      <div><div class="ds-num">227</div><div class="ds-lbl">Michelin Stars in Tokyo</div></div>
+      <div><div class="ds-num">5</div><div class="ds-lbl">Curated Categories</div></div>
+      <div><div class="ds-num">¥50K–¥2K</div><div class="ds-lbl">Full Price Spectrum</div></div>
+    </div>
+
+    <div class="spectrum">
+
+      <!-- 01 JIRO -->
+      <div class="venue fi">
+        <div class="v-photo" data-caption="Sukiyabashi Jiro · Ginza">
+          <img src="images/jiro-sushi.jpg?v=2" alt="Sushi at Sukiyabashi Jiro">
+        </div>
+        <div class="v-body">
+          <div class="v-num">No. 01 / The Elite Institution</div>
+          <div class="v-name">Sukiyabashi Jiro</div>
+          <div class="v-cat">— Silent, swift, perfect.</div>
+          <div class="v-meta">
+            <div><div class="m-lbl">Location</div><div class="m-val">Ginza</div></div>
+            <div><div class="m-lbl">Signature</div><div class="m-val">Omakase</div></div>
+            <div><div class="m-lbl">Vibe</div><div class="m-val">Hushed</div></div>
+          </div>
+          <p class="v-text">Handcrafted sushi of global renown — where simplicity is everything and only genuine skill survives. Famously chosen to host President Obama, cementing its status as a global culinary monument.</p>
+          <div class="v-insider"><strong>◆ Insider · The Concierge Rule</strong>Overseas guests cannot book directly. Reservations are only accepted through your luxury hotel's concierge. Plan this first — before flights if possible.</div>
+        </div>
+      </div>
+
+      <!-- 02 KYUBEY -->
+      <div class="venue flip fi">
+        <div class="v-photo" data-caption="Ginza Kyubey · Est. 1935">
+          <img src="images/kyubey-uni.jpg?v=2" alt="Gunkan-maki sea urchin at Kyubey">
+        </div>
+        <div class="v-body">
+          <div class="v-num">No. 02 / The Historic Innovator</div>
+          <div class="v-name">Ginza Kyubey</div>
+          <div class="v-cat">— Ninety years of quiet revolution.</div>
+          <div class="v-meta">
+            <div><div class="m-lbl">Location</div><div class="m-val">Ginza 8-chome</div></div>
+            <div><div class="m-lbl">Established</div><div class="m-val">Dec 1, 1935</div></div>
+            <div><div class="m-lbl">Signature</div><div class="m-val">Gunkan-maki</div></div>
+          </div>
+          <p class="v-text">Founded by Hisaji Imada, Kyubey became the destination for Japan's cultural leaders and the renowned ceramicist Kitaoji Rosanjin. A masterclass in balancing ninety years of tradition with continuous, subtle evolution.</p>
+          <div class="v-insider"><strong>◆ Insider · The Warship Roll</strong>In the 1940s, Kyubey invented the "Gunkan-maki" — a band of nori that finally made it possible to serve soft ingredients like sea urchin. You'll be eating living history.</div>
+        </div>
+      </div>
+
+      <!-- 03 ROKKASEN -->
+      <div class="venue fi">
+        <div class="v-photo" data-caption="Rokkasen · Shinjuku · Birthday Dinner">
+          <span class="v-birthday">◆ The Birthday Dinner</span>
+          <img src="images/rokkasen.jpg?v=2" alt="Wagyu and lobster on the grill at Rokkasen">
+        </div>
+        <div class="v-body">
+          <div class="v-num">No. 03 / The Ultimate Wagyu Feast</div>
+          <div class="v-name">Rokkasen</div>
+          <div class="v-cat">— The apex of indulgence.</div>
+          <div class="v-meta">
+            <div><div class="m-lbl">Location</div><div class="m-val">Shinjuku</div></div>
+            <div><div class="m-lbl">Specialty</div><div class="m-val">All-You-Can-Eat</div></div>
+            <div><div class="m-lbl">Time Limit</div><div class="m-val">120 minutes</div></div>
+          </div>
+          <p class="v-text">The absolute apex of indulgence. Freely combine Yakiniku (BBQ), Shabu-shabu, and Sukiyaki in one luxurious sitting — Japan's most prized wagyu alongside premium seafood. For 120 full minutes. <strong style="color:#fff">This is the dinner.</strong></p>
+          <div class="v-insider"><strong>◆ Insider · The Tier System</strong>Choose the "Yuki" course (¥12,100 ≈ $81) for exceptional value, or ascend to the "Kobe" tier (¥48,400 ≈ $323) for an unrestricted feast of the absolute finest Kobe ribeye. Either way, you win.</div>
+        </div>
+      </div>
+
+      <!-- 04 RAMEN HIIKI -->
+      <div class="venue flip fi">
+        <div class="v-photo" data-caption="Ramen Hiiki · Kamata">
+          <img src="images/ramen-hiiki.jpg?v=2" alt="Iekei ramen at Ramen Hiiki">
+        </div>
+        <div class="v-body">
+          <div class="v-num">No. 04 / The Neighborhood Master</div>
+          <div class="v-name">Ramen Hiiki</div>
+          <div class="v-cat">— Elegance hiding in plain sight.</div>
+          <div class="v-meta">
+            <div><div class="m-lbl">Location</div><div class="m-val">Kamata</div></div>
+            <div><div class="m-lbl">Specialty</div><div class="m-val">Yokohama Iekei</div></div>
+            <div><div class="m-lbl">Signature</div><div class="m-val">Pork Loin Tokusei</div></div>
+          </div>
+          <p class="v-text">While most Iekei shops prioritise speed and volume, Hiiki brings genuine elegance to the style — a meticulous "double-soup" method with three-day aged shoyu tare creates a creamy, deeply umami-enriched broth.</p>
+          <div class="v-insider"><strong>◆ Insider · Order Like a Local</strong>Use the code: "Koi-me, Oo-me, Katame" (extra rich soup, extra chicken oil, al dente noodles). Add Iwanori (flaky seaweed) to soak up the broth. You'll look like a ramen scholar.</div>
+        </div>
+      </div>
+
+      <!-- 05 MARUKITA -->
+      <div class="venue fi">
+        <div class="v-photo" data-caption="Kaisendon Marukita No. 2 · Tsukiji">
+          <img src="images/marukita.jpg?v=2" alt="Seafood bowl at Tsukiji market">
+        </div>
+        <div class="v-body">
+          <div class="v-num">No. 05 / The Bustling Market Bowl</div>
+          <div class="v-name">Kaisendon Marukita No. 2</div>
+          <div class="v-cat">— The raw energy of Tsukiji.</div>
+          <div class="v-meta">
+            <div><div class="m-lbl">Location</div><div class="m-val">Tsukiji</div></div>
+            <div><div class="m-lbl">Specialty</div><div class="m-val">Kaisendon</div></div>
+            <div><div class="m-lbl">Price</div><div class="m-val">¥2,290–5,000</div></div>
+          </div>
+          <p class="v-text">In the heart of the world's greatest seafood hub. Marukita captures the raw energy of Tsukiji. The morning indulgence is the ¥5,000 Marukita-don — eleven seasonal catches sourced steps away from the counter, that very morning.</p>
+          <div class="v-insider"><strong>◆ Insider · The 4 PM Shift</strong>Opens at 6 AM for fishmongers, but secretly transforms into an Izakaya at 4 PM — expanding to sake and grilled scallops. Two completely different restaurants, one legendary address.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PHRASES -->
+<section id="phrases" class="dk" style="background:#161618">
+  <div class="inn">
+    <div class="section-head">
+      <div>
+        <div class="sec-num fi" style="color:var(--gold)">§ 06 / Japanese 101</div>
+        <h2 class="st fi">Phrases you<br><em>need</em> to know.</h2>
+      </div>
+      <p class="sb fi">You don't need to be fluent — attempting even a few phrases earns enormous goodwill. Click any card to hear it spoken aloud.</p>
+    </div>
+    <div class="pg">
+      <div class="pc" onclick="speak('こんにちは')"><span class="pc-icon">◀)</span><div class="pj">こんにちは</div><div class="pr">Konnichiwa</div><div class="pe">Hello / Good afternoon</div><div class="pctx">All-purpose greeting</div></div>
+      <div class="pc" onclick="speak('ありがとうございます')"><span class="pc-icon">◀)</span><div class="pj">ありがとうございます</div><div class="pr">Arigatō gozaimasu</div><div class="pe">Thank you very much</div><div class="pctx">Formal — restaurants &amp; shops</div></div>
+      <div class="pc" onclick="speak('すみません')"><span class="pc-icon">◀)</span><div class="pj">すみません</div><div class="pr">Sumimasen</div><div class="pe">Excuse me / I'm sorry</div><div class="pctx">Getting attention, passing through</div></div>
+      <div class="pc" onclick="speak('いただきます')"><span class="pc-icon">◀)</span><div class="pj">いただきます</div><div class="pr">Itadakimasu</div><div class="pe">Let's eat (I humbly receive)</div><div class="pctx">Always say before eating</div></div>
+      <div class="pc" onclick="speak('おいしいです')"><span class="pc-icon">◀)</span><div class="pj">おいしいです！</div><div class="pr">Oishii desu!</div><div class="pe">It's delicious!</div><div class="pctx">The chef will beam</div></div>
+      <div class="pc" onclick="speak('お会計をお願いします')"><span class="pc-icon">◀)</span><div class="pj">お会計をお願いします</div><div class="pr">O-kaikei onegaishimasu</div><div class="pe">Check please</div><div class="pctx">At restaurants — extremely useful</div></div>
+      <div class="pc" onclick="speak('どこですか')"><span class="pc-icon">◀)</span><div class="pj">どこですか？</div><div class="pr">Doko desu ka?</div><div class="pe">Where is…?</div><div class="pctx">Point at a map + this = help</div></div>
+      <div class="pc" onclick="speak('ごめんなさい')"><span class="pc-icon">◀)</span><div class="pj">ごめんなさい</div><div class="pr">Gomen nasai</div><div class="pe">I'm truly sorry</div><div class="pctx">More sincere than Sumimasen</div></div>
+      <div class="pc" onclick="speak('乾杯')"><span class="pc-icon">◀)</span><div class="pj">乾杯！</div><div class="pr">Kanpai!</div><div class="pe">Cheers!</div><div class="pctx">Raise your glass</div></div>
+      <div class="pc" onclick="speak('かわいい')"><span class="pc-icon">◀)</span><div class="pj">かわいい！</div><div class="pr">Kawaii!</div><div class="pe">Cute / adorable</div><div class="pctx">Will be said 400× daily</div></div>
+      <div class="pc" onclick="speak('いくらですか')"><span class="pc-icon">◀)</span><div class="pj">いくらですか？</div><div class="pr">Ikura desu ka?</div><div class="pe">How much does this cost?</div><div class="pctx">Shopping essential</div></div>
+      <div class="pc" onclick="speak('さようなら')"><span class="pc-icon">◀)</span><div class="pj">さようなら</div><div class="pr">Sayōnara</div><div class="pe">Goodbye (formal)</div><div class="pctx">Use "Jaa ne" with friends</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CURRENCY -->
+<section id="currency" class="cream">
+  <div class="inn">
+    <div class="section-head">
+      <div>
+        <div class="sec-num fi">§ 07 / Money</div>
+        <h2 class="st fi">Yen ↔ <em>Dollar</em><br>calculator.</h2>
+      </div>
+      <p class="sb fi">Japan is largely a cash society. Know what things cost before you go. About ¥150 per dollar is a reliable ballpark estimate — verify before travel.</p>
+    </div>
+    <div class="cw fi">
+      <div class="cr">
+        <div class="cf"><label>JP — Japanese Yen ¥</label><input type="number" id="yi" placeholder="1000" oninput="fy(this.value)"></div>
+        <div class="cm">⇄</div>
+        <div class="cf"><label>US — Dollar $</label><input type="number" id="ui" placeholder="6.67" oninput="fu(this.value)"></div>
+      </div>
+      <div class="crate">Live estimate · <strong>¥150 = $1.00</strong> · check Google for exact rate</div>
+      <div class="qlbl">Quick reference — click to load</div>
+      <div class="exs">
+        <div class="exb" onclick="lex(500)"><div class="exl">Convenience Store Snack</div><div class="exy">¥500</div><div class="exu">≈ $3.33</div></div>
+        <div class="exb" onclick="lex(2290)"><div class="exl">Marukita Market Bowl</div><div class="exy">¥2,290</div><div class="exu">≈ $15.27</div></div>
+        <div class="exb" onclick="lex(12100)"><div class="exl">Rokkasen Yuki Course</div><div class="exy">¥12,100</div><div class="exu">≈ $80.67</div></div>
+        <div class="exb" onclick="lex(5000)"><div class="exl">Ramen + Drinks</div><div class="exy">¥5,000</div><div class="exu">≈ $33.33</div></div>
+        <div class="exb" onclick="lex(48400)"><div class="exl">Rokkasen Kobe Tier</div><div class="exy">¥48,400</div><div class="exu">≈ $322.67</div></div>
+        <div class="exb" onclick="lex(200000)"><div class="exl">Weekend Budget</div><div class="exy">¥200,000</div><div class="exu">≈ $1,333</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOKUNIN closer -->
+<section class="shokunin">
+  <div class="shokunin-imgs fi">
+    <div><img src="images/shokunin-cook.jpg" alt="Ramen master at work"></div>
+    <div><img src="images/shokunin-chef.jpg" alt="Sushi chef shaping rice"></div>
+  </div>
+  <h2 class="fi">The Spirit of <em style="color:var(--verm);font-style:italic">Shokunin</em></h2>
+  <p class="fi">Whether serving a bustling 6 AM market bowl or a silent, perfect ¥50,000 omakase, Tokyo's culinary landscape is united by the spirit of <em>Shokunin</em> (unyielding craftsmanship) and <em>Omotenashi</em> (hospitality). It is a dedication to the greater good through self-discipline.</p>
+  <div class="underline fi">Where will you eat first?</div>
+</section>
+
+<footer>
+  <div class="foot-grid">
+    <div>A Family Birthday Adventure</div>
+    <div class="foot-jp">日本 · ありがとう</div>
+    <div>Built with love by Grandpa <span>Sam</span></div>
+  </div>
+  <div class="foot-bot">Arigatō gozaimasu — Thank you for exploring with us</div>
+</footer>
+
+<script>
+function showTab(id,btn){
+  document.querySelectorAll('.tp').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('t-'+id).classList.add('on');
+  btn.classList.add('on');
+  document.querySelectorAll('#t-'+id+' .fi').forEach(el=>{
+    el.classList.remove('v');
+    setTimeout(()=>el.classList.add('v'),50);
+  });
+}
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('v')}),{threshold:.1});
+document.querySelectorAll('.fi').forEach(el=>obs.observe(el));
+const R=150;
+function fy(v){document.getElementById('ui').value=v?(+v/R).toFixed(2):'';}
+function fu(v){document.getElementById('yi').value=v?Math.round(+v*R):'';}
+function lex(y){document.getElementById('yi').value=y;document.getElementById('ui').value=(y/R).toFixed(2);}
+function speak(t){
+  if(!window.speechSynthesis)return;
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t);
+  u.lang='ja-JP';u.rate=.85;
+  window.speechSynthesis.speak(u);
+}
+</script>
+</body>
+</html>
